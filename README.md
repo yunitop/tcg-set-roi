@@ -31,6 +31,7 @@ All values live in `data.js` (`window.TCG_ROI_DATA`). Nothing is generated at ru
 - `cards/webp/` — 45 chase-card images (600px WebP, 6.3 MB) + `cards/manifest.json`
 - `fonts/` — self-hosted Inter, Instrument Serif, JetBrains Mono (Latin subset; Noto Sans KR/JP/SC via Google Fonts)
 - `privacy.html` — `/privacy` (5 languages)
+- `brand/` — official Full Art Hunter header lockup: `fa-symbol.png` (FA symbol, transparent) + `wordmark.webp` (holo FULL ART HUNTER wordmark, 525×300)
 - `ads.txt`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `vercel.json`
 
 ## Deploy
