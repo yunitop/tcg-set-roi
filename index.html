@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TCG Set ROI Ranking — Pokémon &amp; One Piece PSA 10 Multipliers | Full Art Hunter</title>
-  <meta name="description" content="Free Pokémon &amp; One Piece TCG set ROI leaderboard: rank 9 sets by top chase card value, raw → PSA 10 multiplier and sealed box/pack cost, with the top 5 chase cards per set.">
+  <title>Global Card &amp; Slab ROI Leaderboard — Pokémon · One Piece · NBA · Soccer · NFL · Tennis | Full Art Hunter</title>
+  <meta name="description" content="Free global card &amp; slab ROI leaderboard: 19 Pokémon, One Piece and sports card sets (NBA, soccer, NFL, tennis) ranked by top chase value, raw → PSA 10 multiplier and sealed box/pack cost, with the top 5 chase cards per set.">
   <meta name="theme-color" content="#ffffff">
   <meta name="google-adsense-account" content="ca-pub-8178038610908076">
-  <meta property="og:title" content="TCG Set ROI Ranking — Pokémon &amp; One Piece PSA 10 Multipliers">
-  <meta property="og:description" content="Which sets actually pay for a PSA 10? Top chase value, raw → PSA 10 multiplier and chase-to-box ratio for 9 Pokémon &amp; One Piece sets.">
+  <meta property="og:title" content="Global Card &amp; Slab ROI Leaderboard — Pokémon · One Piece · NBA · Soccer · NFL · Tennis">
+  <meta property="og:description" content="Which sets actually pay for a PSA 10? Top chase value, raw → PSA 10 multiplier and chase-to-box ratio for 19 Pokémon, One Piece and sports card sets.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tcg-set-roi.vercel.app/">
   <meta property="og:site_name" content="Full Art Hunter · Goodpick Lab">
@@ -27,13 +27,13 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "TCG Set ROI Ranking",
+    "name": "Global Card & Slab ROI Leaderboard",
     "url": "https://tcg-set-roi.vercel.app/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "publisher": { "@type": "Organization", "name": "Goodpick Lab · Full Art Hunter" },
-    "description": "Pokémon & One Piece TCG set ROI leaderboard: top chase value, raw to PSA 10 multiplier and sealed box/pack cost for 9 sets."
+    "description": "Global card & slab ROI leaderboard: top chase value, raw to PSA 10 multiplier and sealed box/pack cost for 19 Pokémon, One Piece, NBA, soccer, NFL and tennis sets."
   }
   </script>
   <script type="application/ld+json">
@@ -42,10 +42,10 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "What is the raw-to-PSA 10 multiplier?", "acceptedAnswer": { "@type": "Answer", "text": "It is the PSA 10 price divided by the raw (ungraded, near-mint) price of the same card — for example, $1,525.00 ÷ $119.25 = 12.79× for Mega Darkrai ex #120. It does not include grading fees, shipping, or the chance of a PSA 9." } },
-      { "@type": "Question", "name": "How is the Top Chase card chosen for each set?", "acceptedAnswer": { "@type": "Answer", "text": "For each of the nine sets we compare the five highest-value chase cards and pick the one with the highest PSA 10 price. That card sets the set's Top Chase value, multiplier and Chase ÷ box ratio on the leaderboard." } },
+      { "@type": "Question", "name": "How is the Top Chase card chosen for each set?", "acceptedAnswer": { "@type": "Answer", "text": "For each of the nineteen sets we compare the five highest-value chase cards and pick the one with the highest PSA 10 price. That card sets the set's Top Chase value, multiplier and Chase ÷ box ratio on the leaderboard. Sports sets list the headline chase parallels — e.g. Wembanyama's Silver / Pulsar / Fast Break Prizm and Base RC, the five 2024 rookie QBs' Silver Prizm, and Alcaraz / Djokovic refractors." } },
       { "@type": "Question", "name": "What does Chase ÷ box mean?", "acceptedAnswer": { "@type": "Answer", "text": "Top chase PSA 10 value divided by the sealed box price — how many boxes the set's best card is worth. ×55.5 means the top chase equals about 55 boxes. It is a comparison, not a profit prediction." } },
       { "@type": "Question", "name": "Does a high multiplier mean it is profitable to open boxes?", "acceptedAnswer": { "@type": "Answer", "text": "No. Box expected value depends on pull odds for every card, grading costs and selling fees. A high multiplier or Chase ÷ box ratio is upside — most boxes still return less than they cost." } },
-      { "@type": "Question", "name": "Where do these prices come from and how often are they updated?", "acceptedAnswer": { "@type": "Answer", "text": "Raw and PSA 10 prices come from PriceCharting set pages (checked Dec 20, 2026); raw prices for OP-10 SP cards and PRB-01 manga cards come from TCGplayer via greedyTCG with PSA 10 from PriceCharting. Set lists follow the Goodpick Lab dataset (TCGdex, OP Box Index). The snapshot is updated by hand." } }
+      { "@type": "Question", "name": "Where do these prices come from and how often are they updated?", "acceptedAnswer": { "@type": "Answer", "text": "Raw and PSA 10 prices come from PriceCharting card pages for Pokémon and One Piece (raw prices for OP-10 SP cards and PRB-01 manga cards come from TCGplayer via greedyTCG) and from SportsCardsPro (PriceCharting) card pages for NBA, soccer, NFL and tennis — all checked Dec 20, 2026. Set lists follow the Goodpick Lab dataset (TCGdex, OP Box Index), TCGdex and the official One Piece, Topps and Panini checklists. We update the snapshot by hand." } }
     ]
   }
   </script>
@@ -94,9 +94,9 @@
   <main class="wrap">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="eyebrow">Pokémon &amp; One Piece TCG · PSA 10 ROI</p>
-        <h1 data-i18n="h1">TCG Set ROI Ranking</h1>
-        <p class="lede" data-i18n="lede">Which sets actually pay for a PSA 10? Nine Pokémon and One Piece sets, ranked by top chase value, raw → PSA 10 multiplier and sealed box or pack cost.</p>
+        <p class="eyebrow" data-i18n="eyebrow">GLOBAL CARD &amp; SLAB ROI · PSA 10 MULTIPLIERS</p>
+        <h1 data-i18n="h1">Global Card &amp; Slab ROI Leaderboard</h1>
+        <p class="lede" data-i18n="lede">Which sets actually pay for a PSA 10? Nineteen Pokémon, One Piece, NBA, soccer, NFL and tennis sets, ranked by top chase value, raw → PSA 10 multiplier and sealed box or pack cost.</p>
       </div>
       <p class="updated"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="updated">Prices checked Dec 20, 2026 · USD market</span></p>
     </section>
@@ -104,7 +104,7 @@
     <section class="kpis" aria-label="Summary">
       <div class="kpi">
         <span class="kpi-label" data-i18n="kpiSets">Sets ranked</span>
-        <span class="kpi-value" id="kpi-sets">9</span>
+        <span class="kpi-value" id="kpi-sets">19</span>
         <span class="kpi-sub" id="kpi-sets-sub"></span>
       </div>
       <div class="kpi">
@@ -139,6 +139,10 @@
         <button type="button" class="chip active" data-game="all" role="tab" aria-selected="true" data-i18n="filterAll">All</button>
         <button type="button" class="chip" data-game="pokemon" role="tab" aria-selected="false" data-i18n="filterPokemon">Pokémon</button>
         <button type="button" class="chip" data-game="onepiece" role="tab" aria-selected="false" data-i18n="filterOnePiece">One Piece</button>
+        <button type="button" class="chip" data-game="nba" role="tab" aria-selected="false" data-i18n="filterNBA">NBA</button>
+        <button type="button" class="chip" data-game="soccer" role="tab" aria-selected="false" data-i18n="filterSoccer">Soccer</button>
+        <button type="button" class="chip" data-game="nfl" role="tab" aria-selected="false" data-i18n="filterNFL">NFL</button>
+        <button type="button" class="chip" data-game="tennis" role="tab" aria-selected="false" data-i18n="filterTennis">Tennis</button>
       </div>
       <div class="cright">
         <label class="sort-label" for="sort-select" data-i18n="sortLabel">Sort by</label>
@@ -170,7 +174,7 @@
           <span></span>
         </div>
         <div id="leaderboard" class="leaderboard" aria-live="polite"></div>
-        <p class="bfoot" data-i18n="guideFoot">Rarity codes follow the TCGdex / OP Box Index set lists: SIR · IR · HR · MHR · SEC · SR · R · SP. JP sets (Mega Symphonia, OP-09, OP-10, PRB-01) are priced from English-market comps except the Mega Symphonia box (¥).</p>
+        <p class="bfoot" data-i18n="guideFoot">Rarity codes: Pokémon SIR · IR · HR · MHR · SR · SAR · GG; One Piece SEC · SR · R · SP · Leader; sports RC · Base · Parallel · Insert. JP sets (Mega Symphonia, Terastal Festival ex, OP-09, OP-10, OP-05, OP-13, OP-01, PRB-01) are priced from English-market comps except the Mega Symphonia box (¥). Sports pack price = Hobby Box ÷ packs per box.</p>
       </section>
 
       <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -198,7 +202,7 @@
         <div class="guide-card">
           <span class="guide-num">04</span>
           <h3 data-i18n="guide4t">Data &amp; limits</h3>
-          <p data-i18n="guide4d">Raw and PSA 10 prices are market snapshots from PriceCharting (and TCGplayer raw for OP-10 SP / PRB-01 manga cards) checked Dec 20, 2026; set info follows the Goodpick Lab 9-set dataset (TCGdex, OP Box Index). Prices move daily and vary by region and print. Estimates only — not financial advice.</p>
+          <p data-i18n="guide4d">Raw and PSA 10 prices are market snapshots checked Dec 20, 2026: PriceCharting card pages for Pokémon and One Piece (TCGplayer raw via greedyTCG for OP-10 SP / PRB-01 manga cards) and SportsCardsPro card pages for NBA, soccer, NFL and tennis. Set info follows the Goodpick Lab dataset (TCGdex, OP Box Index), TCGdex and the official One Piece, Topps and Panini checklists. Prices move daily and vary by region and print. Estimates only — not financial advice.</p>
         </div>
       </div>
     </section>
@@ -227,7 +231,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="faqQ2">How is the Top Chase card chosen for each set?</summary>
-          <p data-i18n="faqA2">For each of the nine sets we compare the five highest-value chase cards and pick the one with the highest PSA 10 price. That card sets the set's Top Chase value, its multiplier and its Chase ÷ box ratio on the leaderboard.</p>
+          <p data-i18n="faqA2">For each of the nineteen sets we compare the five highest-value chase cards and pick the one with the highest PSA 10 price. That card sets the set's Top Chase value, its multiplier and its Chase ÷ box ratio on the leaderboard. Sports sets list the headline chase parallels — e.g. Wembanyama's Silver / Pulsar / Fast Break Prizm and Base RC, the five 2024 rookie QBs' Silver Prizm, and Alcaraz / Djokovic refractors.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faqQ3">What does Chase ÷ box mean?</summary>
@@ -239,14 +243,14 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="faqQ5">Where do these prices come from, and how often are they updated?</summary>
-          <p data-i18n="faqA5">Raw and PSA 10 prices come from PriceCharting set pages (checked Dec 20, 2026); raw prices for OP-10 SP cards and PRB-01 manga cards come from TCGplayer via greedyTCG, with PSA 10 from PriceCharting. Set lists follow the Goodpick Lab dataset (TCGdex, OP Box Index). We update the snapshot by hand, so treat every number as a dated estimate.</p>
+          <p data-i18n="faqA5">Raw and PSA 10 prices come from PriceCharting card pages for Pokémon and One Piece (raw prices for OP-10 SP cards and PRB-01 manga cards come from TCGplayer via greedyTCG) and from SportsCardsPro (PriceCharting) card pages for NBA, soccer, NFL and tennis — all checked Dec 20, 2026. Set lists follow the Goodpick Lab dataset (TCGdex, OP Box Index), TCGdex and the official One Piece, Topps and Panini checklists. We update the snapshot by hand, so treat every number as a dated estimate.</p>
         </details>
       </div>
     </section>
 
     <footer class="site-footer">
       <p class="footer-brand">© 2026 Goodpick Lab · Full Art Hunter</p>
-      <p data-i18n="footerNote">Independent collector tool — not affiliated with PSA, The Pokémon Company, Bandai, TCGplayer, PriceCharting, eBay or Gumroad. Prices are dated market snapshots and can change daily. For information only, not financial advice.</p>
+      <p data-i18n="footerNote">Independent collector tool — not affiliated with PSA, The Pokémon Company, Bandai, Topps, Panini, NBA, NFL, UEFA or any tennis tour, TCGplayer, PriceCharting, SportsCardsPro, eBay or Gumroad. Prices are dated market snapshots and can change daily. For information only, not financial advice.</p>
       <p><a href="/privacy" data-i18n="privacyLink">Privacy Policy</a></p>
     </footer>
   </main>

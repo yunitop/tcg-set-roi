@@ -30,6 +30,12 @@
     vi: { short: "Tiếng Việt", html: "vi", cur: "VND" }
   };
   var SORT_KEYS = ["topChase", "mult", "pack", "chaseBox"];
+  var GAMES = ["all", "pokemon", "onepiece", "nba", "soccer", "nfl", "tennis"];
+  var GAME_FILTER_KEY = {
+    pokemon: "filterPokemon", onepiece: "filterOnePiece", nba: "filterNBA",
+    soccer: "filterSoccer", nfl: "filterNFL", tennis: "filterTennis"
+  };
+  var GAME_DOT = { pokemon: "pk", onepiece: "op", nba: "nb", soccer: "sc", nfl: "nf", tennis: "tn" };
   var NATURAL_DIR = { topChase: "desc", mult: "desc", pack: "asc", chaseBox: "desc" };
   var STORE_KEY = "tcgSetRoi.v1";
   var DESKTOP_QUERY = "(min-width: 1240px)";
@@ -86,7 +92,7 @@
   }
 
   function cardSrc(set, card) {
-    return "/cards/webp/" + set.id + "__" + String(card.no).replace(/\//g, "-") + ".webp";
+    return "/cards/webp/" + set.id + "__" + String(card.img || card.no).replace(/\//g, "-") + ".webp";
   }
 
   // ---------------- i18n helpers ----------------
@@ -159,7 +165,7 @@
           if (cc !== "USD" && isFinite(saved.fx[cc]) && saved.fx[cc] > 0) state.fx[cc] = saved.fx[cc];
         }
       }
-      if (saved.game === "all" || saved.game === "pokemon" || saved.game === "onepiece") state.game = saved.game;
+      if (GAMES.indexOf(saved.game) >= 0) state.game = saved.game;
       if (SORT_KEYS.indexOf(saved.sort) >= 0) { state.sort = saved.sort; state.dir = saved.dir === "asc" ? "asc" : "desc"; }
     }
     // language from the URL (?lang=ko) or the browser
@@ -222,16 +228,18 @@
 
   // ---------------- KPIs ----------------
   function renderKpis() {
-    var pk = 0, op = 0, topCardSet = null, topMultSet = null, lowPackSet = null;
+    var pk = 0, op = 0, sp = 0, topCardSet = null, topMultSet = null, lowPackSet = null;
     for (var i = 0; i < SETS.length; i++) {
       var s = SETS[i], d = DERIVED[s.id];
-      if (s.game === "pokemon") pk++; else op++;
+      if (s.game === "pokemon") pk++;
+      else if (s.game === "onepiece") op++;
+      else sp++;
       if (!topCardSet || d.topPsa10 > DERIVED[topCardSet.id].topPsa10) topCardSet = s;
       if (!topMultSet || d.mult > DERIVED[topMultSet.id].mult) topMultSet = s;
       if (!lowPackSet || d.pack < DERIVED[lowPackSet.id].pack) lowPackSet = s;
     }
     $("kpi-sets").textContent = String(SETS.length);
-    $("kpi-sets-sub").textContent = tf("kpiSetsSub", { p: pk, o: op });
+    $("kpi-sets-sub").textContent = tf("kpiSetsSub", { p: pk, o: op, s: sp });
 
     var tc = DERIVED[topCardSet.id].top;
     $("kpi-top-chase").textContent = money(DERIVED[topCardSet.id].topPsa10);
@@ -271,7 +279,8 @@
   function srcLine(s) {
     var parts = [];
     var hasGTC = s.chaseCards.some(function (c) { return c.src === "gtc"; });
-    parts.push(t(hasGTC ? "detailSrcGTC" : "detailSrc"));
+    var hasSCP = s.chaseCards.some(function (c) { return c.src === "scp"; });
+    parts.push(t(hasSCP ? "detailSrcSCP" : (hasGTC ? "detailSrcGTC" : "detailSrc")));
     if (s.sealed.sealedSrc === "jpy") parts.push(t("detailSrcSealedJPY"));
     if (s.sealed.packDerived) parts.push(tf("detailSrcSealedPackDerived", { n: s.sealed.boxPacks }));
     if (s.datasetSource) parts.push(tf("detailSrcDataset", { src: s.datasetSource + " · " + DATA.meta.datasetDate }));
@@ -334,7 +343,7 @@
 
   function rowHtml(s, rank, open, eager) {
     var d = DERIVED[s.id], top = d.top;
-    var gameLabel = t(s.game === "pokemon" ? "filterPokemon" : "filterOnePiece");
+    var gameLabel = t(GAME_FILTER_KEY[s.game] || "filterPokemon");
     var alt = top.name + " " + top.no;
     return '<div class="row-wrap' + (open ? " open" : "") + '" data-id="' + esc(s.id) + '" data-game="' + esc(s.game) + '">' +
       '<div class="row" data-id="' + esc(s.id) + '">' +
@@ -342,7 +351,7 @@
         '<span class="thumb"><img src="' + cardSrc(s, top) + '" alt="' + esc(alt) + '" width="34" height="46" loading="' + (eager ? "eager" : "lazy") + '" decoding="async"></span>' +
         '<span class="setblk">' +
           '<span class="setline"><b class="setname">' + esc(s.name) + '</b><span class="codepill">' + esc(s.code) + '</span><span class="yr">' + esc(releaseYear(s)) + '</span></span>' +
-          '<span class="topline"><span class="gtag"><i class="gd ' + (s.game === "pokemon" ? "pk" : "op") + '"></i>' + esc(gameLabel) + '</span><span class="tdot">·</span><span class="tname">' + esc(top.name) + '</span><span class="tno">#' + esc(top.no) + '</span><span class="rar">' + esc(top.rarity) + '</span></span>' +
+          '<span class="topline"><span class="gtag"><i class="gd ' + (GAME_DOT[s.game] || "op") + '"></i>' + esc(gameLabel) + '</span><span class="tdot">·</span><span class="tname">' + esc(top.name) + '</span><span class="tno">#' + esc(top.no) + '</span><span class="rar">' + esc(top.rarity) + '</span></span>' +
           '<span class="mrow">' +
             '<span class="m"><i>' + esc(t("psa10Label")) + '</i><b class="psa10v">' + money(d.topPsa10) + '</b></span>' +
             '<span class="m"><i>' + esc(t("colRawMult")) + '</i><span class="rawv">' + money(d.topRaw) + '<span class="arr">→</span>' + multBadge(d.mult) + '</span></span>' +
@@ -373,7 +382,7 @@
       html += rowHtml(list[i], i + 1, state.open === list[i].id, i === 0);
     }
     $("leaderboard").innerHTML = html || ('<div class="empty-state">' + esc(t("emptyState")) + '</div>');
-    $("result-count").textContent = tf("countSets", { n: list.length });
+    $("result-count").textContent = tf(list.length === 1 ? "countSetOne" : "countSets", { n: list.length });
     renderPanel();
   }
 

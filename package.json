@@ -1,8 +1,8 @@
 {
   "name": "tcg-set-roi",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "TCG Set ROI Ranking — Pokémon & One Piece PSA 10 leaderboard (static site, no serverless functions)",
+  "description": "Card & Slab ROI Leaderboard — Pokémon · One Piece · NBA · Soccer · NFL · Tennis (static site, no serverless functions)",
   "scripts": {
     "dev": "npx serve ."
   }

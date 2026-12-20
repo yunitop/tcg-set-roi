@@ -192,6 +192,10 @@ h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.045em; line-height: 1
 .gtag .gd { width: 5px; height: 5px; border-radius: 999px; display: inline-block; }
 .gd.pk { background: #d97706; }
 .gd.op { background: var(--ink); }
+.gd.nb { background: #ea580c; }
+.gd.sc { background: #059669; }
+.gd.nf { background: #2563eb; }
+.gd.tn { background: #65a30d; }
 .tdot { color: #d1d5db; font-size: 9px; flex: none; }
 .tname { font-size: 11.5px; font-weight: 550; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
 .tno { font-family: var(--mono); font-size: 9.5px; color: var(--muted-2); flex: none; }
