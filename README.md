@@ -1,7 +1,10 @@
 # TCG Set ROI Ranking — Pokémon & One Piece PSA 10 Leaderboard
 
 Static web app (pure HTML/CSS/JS — **0 serverless functions, 0 Fluid CPU**) by **Full Art Hunter · Goodpick Lab**.
-Live: https://tcg-set-roi.vercel.app/
+
+- Live: https://tcg-set-roi.vercel.app/
+- Repo: https://github.com/yunitop/tcg-set-roi
+- Vercel project: `yunitop-8316s-projects/tcg-set-roi` (framework preset Other, no build step)
 
 ## What it does
 - **Set ROI leaderboard** for 9 Pokémon & One Piece sets: rank by **Top Chase value**, **PSA 10 multiplier** (PSA 10 ÷ raw), **Pack price** or **Chase ÷ box**; filter `All · Pokémon · One Piece`; reverse sort direction.
