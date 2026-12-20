@@ -1,0 +1,11 @@
+{
+  "name": "TCG Set ROI Ranking — Full Art Hunter",
+  "short_name": "TCG Set ROI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0912",
+  "theme_color": "#0b0912",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
