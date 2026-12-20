@@ -48,9 +48,9 @@ img { max-width: 100%; }
 .header-inner { height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-width: 0; }
 .brand-symbol { display: block; flex: none; height: 34px; width: auto; }
-.brand-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; min-width: 0; }
-.brand-wordmark { display: block; height: 34px; width: auto; max-width: none; }
-.brand-sub { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.16em; color: var(--muted-2); margin-top: 5px; white-space: nowrap; }
+.brand-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; min-width: 0; }
+.brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); white-space: nowrap; }
+.brand-sub { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.16em; color: var(--muted-2); margin-top: 4px; white-space: nowrap; }
 .header-controls { display: flex; align-items: center; gap: 8px; flex: none; }
 
 .pill {
@@ -451,13 +451,15 @@ h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.045em; line-height: 1
   .legal { padding: 18px 0 40px; }
   .legal-card { padding: 18px 16px 12px; border-radius: 14px; }
   .legal h1 { font-size: 24px; }
-  .brand-sub { letter-spacing: 0.12em; margin-top: 4px; }
-  .brand-symbol, .brand-wordmark { height: 30px; }
+  .brand-name { font-size: 15.5px; }
+  .brand-sub { letter-spacing: 0.12em; margin-top: 3px; }
+  .brand-symbol { height: 30px; }
   .pill { padding: 0 10px; }
 }
 
 @media (max-width: 380px) {
-  .brand-symbol, .brand-wordmark { height: 28px; }
+  .brand-symbol { height: 28px; }
+  .brand-name { font-size: 14.5px; }
   .brand { gap: 8px; }
   .pill { padding: 0 9px; font-size: 11px; }
   .header-controls { gap: 6px; }
