@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TCG Set ROI Ranking — Pokémon &amp; One Piece PSA 10 Multipliers | Full Art Hunter</title>
   <meta name="description" content="Free Pokémon &amp; One Piece TCG set ROI leaderboard: rank 9 sets by top chase card value, raw → PSA 10 multiplier and sealed box/pack cost, with the top 5 chase cards per set.">
-  <meta name="theme-color" content="#0b0912">
+  <meta name="theme-color" content="#ffffff">
   <meta name="google-adsense-account" content="ca-pub-8178038610908076">
   <meta property="og:title" content="TCG Set ROI Ranking — Pokémon &amp; One Piece PSA 10 Multipliers">
   <meta property="og:description" content="Which sets actually pay for a PSA 10? Top chase value, raw → PSA 10 multiplier and chase-to-box ratio for 9 Pokémon &amp; One Piece sets.">
@@ -18,7 +18,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8178038610908076" crossorigin="anonymous"></script>
@@ -50,13 +51,11 @@
   </script>
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Full Art Hunter">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="38" height="38" role="img">
+          <svg viewBox="0 0 40 40" width="30" height="30" role="img" aria-label="Full Art Hunter">
             <defs>
               <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d99a1e"/>
@@ -74,16 +73,16 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">Full Art Hunter</span>
-          <span class="brand-sub">Goodpick Lab</span>
+          <span class="brand-sub">GOODPICK LAB</span>
         </span>
       </a>
       <div class="header-controls">
         <div class="currency-picker" id="currency-picker">
-          <button type="button" class="currency-pill" id="currency-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="currency-menu" aria-label="Currency">
+          <button type="button" class="pill" id="currency-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="currency-menu" aria-label="Currency">
             <span id="currency-btn-label">USD $</span>
-            <svg class="currency-chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="chev" viewBox="0 0 12 8" width="9" height="6" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="currency-menu" id="currency-menu" role="listbox" aria-label="Currency" hidden>
+          <div class="menu" id="currency-menu" role="listbox" aria-label="Currency" hidden>
             <button type="button" role="option" data-cur="USD" aria-selected="true">USD $</button>
             <button type="button" role="option" data-cur="KRW" aria-selected="false">KRW ₩</button>
             <button type="button" role="option" data-cur="JPY" aria-selected="false">JPY ¥</button>
@@ -92,11 +91,11 @@
           </div>
         </div>
         <div class="lang-picker" id="lang-picker">
-          <button type="button" class="currency-pill lang-pill" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+          <button type="button" class="pill lang-pill" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
             <span id="lang-btn-label">EN</span>
-            <svg class="currency-chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="chev" viewBox="0 0 12 8" width="9" height="6" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="currency-menu lang-menu" id="lang-menu" role="listbox" aria-label="Language" hidden>
+          <div class="menu lang-menu" id="lang-menu" role="listbox" aria-label="Language" hidden>
             <button type="button" role="option" data-lang="en" data-short="EN" aria-selected="true"><span>English</span><span class="lang-code">EN</span></button>
             <button type="button" role="option" data-lang="ko" data-short="한국어" aria-selected="false"><span>한국어</span><span class="lang-code">KO</span></button>
             <button type="button" role="option" data-lang="ja" data-short="日本語" aria-selected="false"><span>日本語</span><span class="lang-code">JA</span></button>
@@ -104,20 +103,18 @@
             <button type="button" role="option" data-lang="vi" data-short="Tiếng Việt" aria-selected="false"><span>Tiếng Việt</span><span class="lang-code">VI</span></button>
           </div>
         </div>
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2v3m0-22v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M2 12h3m14 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow" data-i18n="eyebrow">Pokémon &amp; One Piece TCG · PSA 10 ROI</p>
-      <h1 data-i18n="h1">TCG Set ROI Ranking</h1>
-      <p class="lede" data-i18n="lede">Which sets actually pay for a PSA 10? Nine Pokémon and One Piece sets, ranked by top chase value, raw → PSA 10 multiplier and sealed box or pack cost.</p>
-      <p class="hero-updated"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="updated">Prices checked Dec 20, 2026 · USD market</span></p>
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">Pokémon &amp; One Piece TCG · PSA 10 ROI</p>
+        <h1 data-i18n="h1">TCG Set ROI Ranking</h1>
+        <p class="lede" data-i18n="lede">Which sets actually pay for a PSA 10? Nine Pokémon and One Piece sets, ranked by top chase value, raw → PSA 10 multiplier and sealed box or pack cost.</p>
+      </div>
+      <p class="updated"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="updated">Prices checked Dec 20, 2026 · USD market</span></p>
     </section>
 
     <section class="kpis" aria-label="Summary">
@@ -133,7 +130,7 @@
       </div>
       <div class="kpi">
         <span class="kpi-label" data-i18n="kpiTopMult">Highest PSA 10 multiplier</span>
-        <span class="kpi-value" id="kpi-top-mult">—</span>
+        <span class="kpi-value em" id="kpi-top-mult">—</span>
         <span class="kpi-sub" id="kpi-top-mult-sub"></span>
       </div>
       <div class="kpi">
@@ -143,9 +140,9 @@
       </div>
     </section>
 
-    <div class="settings-bar fx-bar" id="fx-bar" aria-label="Reference exchange rate" hidden>
-      <span class="settings-label" data-i18n="fxBarLabel">Reference FX</span>
-      <label class="fx-label" for="fx-rate">
+    <div class="fx-bar" id="fx-bar" aria-label="Reference exchange rate" hidden>
+      <span class="fx-label" data-i18n="fxBarLabel">Reference FX</span>
+      <label class="fx-field" for="fx-rate">
         <span class="fx-eq">1 USD ≈</span>
         <span class="fx-input-wrap"><input id="fx-rate" type="number" inputmode="decimal" min="0" step="any" value="1342.84" aria-label="Units per USD"></span>
         <span class="fx-code" id="fx-code">KRW</span>
@@ -153,71 +150,92 @@
       <span class="fx-hint" data-i18n="fxHint">Reference rate — edit to match your bank or card.</span>
     </div>
 
-    <section class="controls-bar" aria-label="Filters and sorting">
+    <section class="controls" aria-label="Filters and sorting">
       <div class="chips" id="game-filter" role="tablist">
         <button type="button" class="chip active" data-game="all" role="tab" aria-selected="true" data-i18n="filterAll">All</button>
         <button type="button" class="chip" data-game="pokemon" role="tab" aria-selected="false" data-i18n="filterPokemon">Pokémon</button>
         <button type="button" class="chip" data-game="onepiece" role="tab" aria-selected="false" data-i18n="filterOnePiece">One Piece</button>
       </div>
-      <div class="sort-wrap">
+      <div class="cright">
         <label class="sort-label" for="sort-select" data-i18n="sortLabel">Sort by</label>
-        <select id="sort-select" class="select">
-          <option value="topChase" data-i18n="sortTopChase">Top chase value</option>
-          <option value="mult" data-i18n="sortMult">PSA 10 multiplier</option>
-          <option value="pack" data-i18n="sortPack">Pack price</option>
-          <option value="chaseBox" data-i18n="sortChaseBox">Chase ÷ box</option>
-        </select>
-        <button type="button" id="sort-dir" class="icon-btn dir-btn" data-dir="desc" aria-label="Reverse sort order" title="Reverse sort order">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0 0-5-5m5 5 5-5"/></svg>
+        <div class="select-wrap">
+          <select id="sort-select" class="select">
+            <option value="topChase" data-i18n="sortTopChase">Top chase value</option>
+            <option value="mult" data-i18n="sortMult">PSA 10 multiplier</option>
+            <option value="pack" data-i18n="sortPack">Pack price</option>
+            <option value="chaseBox" data-i18n="sortChaseBox">Chase ÷ box</option>
+          </select>
+          <svg class="chev" viewBox="0 0 12 8" width="9" height="6" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <button type="button" id="sort-dir" class="iconbtn dir-btn" data-dir="desc" aria-label="Reverse sort order" title="Reverse sort order">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0 0-5-5m5 5 5-5"/></svg>
         </button>
+        <span class="count" id="result-count"></span>
       </div>
     </section>
 
-    <p class="result-count" id="result-count"></p>
+    <div class="layout" id="layout">
+      <section class="board" aria-label="Leaderboard">
+        <div class="bhead" aria-hidden="true">
+          <span></span><span></span>
+          <span data-i18n="colSet">SET · TOP CHASE</span>
+          <span class="r" data-i18n="colPsa10">PSA 10</span>
+          <span class="r" data-i18n="colRawMult">RAW → PSA 10</span>
+          <span class="r" data-i18n="colPack">PACK</span>
+          <span class="r" data-i18n="colChaseBox">CHASE÷BOX</span>
+          <span></span>
+        </div>
+        <div id="leaderboard" class="leaderboard" aria-live="polite"></div>
+        <p class="bfoot" data-i18n="guideFoot">Rarity codes follow the TCGdex / OP Box Index set lists: SIR · IR · HR · MHR · SEC · SR · R · SP. JP sets (Mega Symphonia, OP-09, OP-10, PRB-01) are priced from English-market comps except the Mega Symphonia box (¥).</p>
+      </section>
 
-    <section id="leaderboard" class="leaderboard" aria-live="polite"></section>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
 
     <section class="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title" data-i18n="guideTitle">How to read these numbers</h2>
+      <p class="section-eyebrow" data-i18n="guideEyebrow">GUIDE</p>
+      <h2 id="guide-title" class="section-title" data-i18n="guideTitle">How to read these numbers</h2>
       <div class="guide-grid">
         <div class="guide-card">
-          <span class="guide-num">1</span>
+          <span class="guide-num">01</span>
           <h3 data-i18n="guide1t">Raw → PSA 10 multiplier</h3>
           <p data-i18n="guide1d">How many times the raw card price a PSA 10 copy sells for (PSA 10 ÷ raw). A 3× multiplier means grading turns a $100 raw card into a ~$300 gem copy — before grading fees, shipping and selling fees. Higher isn't automatically better: a low raw price can make a small chance of a 10 worth paying for, while a thin market can swing the multiplier overnight.</p>
         </div>
         <div class="guide-card">
-          <span class="guide-num">2</span>
+          <span class="guide-num">02</span>
           <h3 data-i18n="guide2t">Chase ÷ box &amp; ÷ pack</h3>
           <p data-i18n="guide2d">The top chase card's PSA 10 value divided by the sealed box (or pack) price — how many boxes or packs the single best card is worth. A high figure means the set is chase-heavy: the box is cheap compared with its grail. It says nothing about how likely you are to pull it.</p>
         </div>
         <div class="guide-card">
-          <span class="guide-num">3</span>
+          <span class="guide-num">03</span>
           <h3 data-i18n="guide3t">Box EV vs chase-card variance</h3>
           <p data-i18n="guide3d">A box's expected value is Σ (pull probability × card value) minus the box price. One top chase can carry the whole EV while most boxes return far less — so a 10× chase-to-box ratio still usually means opening boxes loses money. Treat chase value as upside, not as expected profit.</p>
         </div>
         <div class="guide-card">
-          <span class="guide-num">4</span>
+          <span class="guide-num">04</span>
           <h3 data-i18n="guide4t">Data &amp; limits</h3>
           <p data-i18n="guide4d">Raw and PSA 10 prices are market snapshots from PriceCharting (and TCGplayer raw for OP-10 SP / PRB-01 manga cards) checked Dec 20, 2026; set info follows the Goodpick Lab 9-set dataset (TCGdex, OP Box Index). Prices move daily and vary by region and print. Estimates only — not financial advice.</p>
         </div>
       </div>
-      <p class="guide-foot" data-i18n="guideFoot">Rarity codes follow the TCGdex / OP Box Index set lists: SIR · IR · HR · MHR · SEC · SR · R · SP. JP sets (Mega Symphonia, OP-09, OP-10, PRB-01) are priced from English-market comps except the Mega Symphonia box (¥).</p>
     </section>
 
     <section class="upsell" aria-label="Goodpick Lab tools">
-      <p class="upsell-eyebrow" data-i18n="upsellEyebrow">GOODPICK LAB · FREE TOOLS &amp; TEMPLATES</p>
-      <h2 data-i18n="upsellTitle">Check one card's EV, then run the whole collection.</h2>
-      <p class="upsell-desc" data-i18n="upsellDesc">Paste a raw price and this PSA 10 comp into the PSA EV Calculator for net profit, ROI and breakeven odds — or track every card in the 4-sheet Excel templates.</p>
+      <div class="upsell-copy">
+        <p class="section-eyebrow" data-i18n="upsellEyebrow">GOODPICK LAB · FREE TOOLS &amp; TEMPLATES</p>
+        <h2 class="section-title" data-i18n="upsellTitle">Check one card's EV, then run the whole collection.</h2>
+        <p class="upsell-desc" data-i18n="upsellDesc">Paste a raw price and this PSA 10 comp into the PSA EV Calculator for net profit, ROI and breakeven odds — or track every card in the 4-sheet Excel templates.</p>
+      </div>
       <div class="upsell-links">
-        <a class="upsell-btn" id="link-calc" href="https://tcg-profit-calc.vercel.app/" target="_blank" rel="noopener"><span data-i18n="calcBtn">Simulate in PSA EV Calculator →</span></a>
-        <a class="upsell-btn ghost" id="link-gum1" href="https://goodpicklab.gumroad.com/l/tcg-master-set-checklist-binder-tracker" target="_blank" rel="noopener"><span data-i18n="gumChecklistBtn">Master Set Checklist &amp; Binder Tracker</span></a>
-        <a class="upsell-btn ghost" id="link-gum2" href="https://goodpicklab.gumroad.com/l/tcg-profit-inventory-tracker" target="_blank" rel="noopener"><span data-i18n="gumTrackerBtn">Profit &amp; Inventory Tracker</span></a>
+        <a class="btn dark" id="link-calc" href="https://tcg-profit-calc.vercel.app/" target="_blank" rel="noopener"><span data-i18n="calcBtn">Simulate in PSA EV Calculator →</span></a>
+        <a class="btn ghost" id="link-gum1" href="https://goodpicklab.gumroad.com/l/tcg-master-set-checklist-binder-tracker" target="_blank" rel="noopener"><span data-i18n="gumChecklistBtn">Master Set Checklist &amp; Binder Tracker</span></a>
+        <a class="btn ghost" id="link-gum2" href="https://goodpicklab.gumroad.com/l/tcg-profit-inventory-tracker" target="_blank" rel="noopener"><span data-i18n="gumTrackerBtn">Profit &amp; Inventory Tracker</span></a>
       </div>
       <p class="upsell-meta" data-i18n="upsellMeta">Prices in USD. Gumroad templates are $9.99 each (Excel &amp; Google Sheets).</p>
     </section>
 
     <section class="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" data-i18n="faqTitle">TCG set ROI &amp; PSA 10 FAQ</h2>
+      <p class="section-eyebrow" data-i18n="faqEyebrow">FAQ</p>
+      <h2 id="faq-title" class="section-title" data-i18n="faqTitle">TCG set ROI &amp; PSA 10 FAQ</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary data-i18n="faqQ1">What is the raw-to-PSA 10 multiplier?</summary>
@@ -243,7 +261,7 @@
     </section>
 
     <footer class="site-footer">
-      <p>© 2026 Goodpick Lab · Full Art Hunter</p>
+      <p class="footer-brand">© 2026 Goodpick Lab · Full Art Hunter</p>
       <p data-i18n="footerNote">Independent collector tool — not affiliated with PSA, The Pokémon Company, Bandai, TCGplayer, PriceCharting, eBay or Gumroad. Prices are dated market snapshots and can change daily. For information only, not financial advice.</p>
       <p><a href="/privacy" data-i18n="privacyLink">Privacy Policy</a></p>
     </footer>

@@ -1,4 +1,5 @@
-/* Full Art Hunter · TCG Set ROI Ranking — app logic (vanilla JS, no dependencies) */
+/* Full Art Hunter · TCG Set ROI Ranking — app logic (vanilla JS, no dependencies)
+ * Style 1 · Minimal White Editorial — leaderboard + sticky / accordion Top 5 chase panel. */
 (function () {
   "use strict";
 
@@ -31,6 +32,7 @@
   var SORT_KEYS = ["topChase", "mult", "pack", "chaseBox"];
   var NATURAL_DIR = { topChase: "desc", mult: "desc", pack: "asc", chaseBox: "desc" };
   var STORE_KEY = "tcgSetRoi.v1";
+  var DESKTOP_QUERY = "(min-width: 1240px)";
 
   var state = {
     lang: "en",
@@ -40,9 +42,12 @@
     game: "all",
     sort: "topChase",
     dir: "desc",
-    open: null,
-    theme: "dark"
+    open: null
   };
+
+  function isDesktop() {
+    try { return window.matchMedia(DESKTOP_QUERY).matches; } catch (e) { return window.innerWidth >= 1240; }
+  }
 
   // ---------------- derived metrics (pure, computed once) ----------------
   function derive(set) {
@@ -72,6 +77,17 @@
     DERIVED[s.id] = derive(s);
     return s;
   });
+  var SET_BY_ID = {};
+  SETS.forEach(function (s) { SET_BY_ID[s.id] = s; });
+
+  // Top 5 chase cards ordered by PSA 10 value (stable on ties, keeps data order)
+  function rankedChase(s) {
+    return s.chaseCards.slice().sort(function (a, b) { return b.psa10 - a.psa10; });
+  }
+
+  function cardSrc(set, card) {
+    return "/cards/webp/" + set.id + "__" + String(card.no).replace(/\//g, "-") + ".webp";
+  }
 
   // ---------------- i18n helpers ----------------
   function t(key) {
@@ -108,6 +124,9 @@
   }
   function xMult(v) { return "×" + (Math.round(v * 100) / 100).toFixed(2); }
   function xRatio(v) { return "×" + (Math.round(v * 10) / 10).toFixed(1); }
+  function multBadge(v, extra) {
+    return '<span class="mb' + (v >= 5 ? " hot" : "") + (extra ? " " + extra : "") + '">' + xMult(v) + '</span>';
+  }
 
   // ---------------- persistence ----------------
   function save() {
@@ -119,13 +138,11 @@
         fx: state.fx,
         game: state.game,
         sort: state.sort,
-        dir: state.dir,
-        theme: state.theme
+        dir: state.dir
       }));
     } catch (e) { /* storage can be disabled — the page still works */ }
   }
   function load() {
-    // defaults from the reference FX snapshot
     for (var i = 0; i < CURRENCY_ORDER.length; i++) {
       var c = CURRENCY_ORDER[i];
       if (c !== "USD") state.fx[c] = DATA.meta.fx[c];
@@ -144,7 +161,6 @@
       }
       if (saved.game === "all" || saved.game === "pokemon" || saved.game === "onepiece") state.game = saved.game;
       if (SORT_KEYS.indexOf(saved.sort) >= 0) { state.sort = saved.sort; state.dir = saved.dir === "asc" ? "asc" : "desc"; }
-      if (saved.theme === "light" || saved.theme === "dark") state.theme = saved.theme;
     }
     // language from the URL (?lang=ko) or the browser
     var params;
@@ -173,19 +189,16 @@
       var el = nodes[i];
       el.textContent = t(el.getAttribute("data-i18n"));
     }
-    // language picker
     $("lang-btn-label").textContent = LANG_META[state.lang].short;
     var langBtns = document.querySelectorAll("#lang-menu [data-lang]");
     for (var l = 0; l < langBtns.length; l++) {
-      var on = langBtns[l].getAttribute("data-lang") === state.lang;
-      langBtns[l].setAttribute("aria-selected", on ? "true" : "false");
+      langBtns[l].setAttribute("aria-selected", langBtns[l].getAttribute("data-lang") === state.lang ? "true" : "false");
     }
-    var lb = $("lang-btn"), cb = $("currency-btn"), tb = $("theme-toggle"), db = $("sort-dir");
+    var lb = $("lang-btn"), cb = $("currency-btn"), db = $("sort-dir");
     if (lb) lb.setAttribute("aria-label", t("langLabel"));
     if ($("lang-menu")) $("lang-menu").setAttribute("aria-label", t("langLabel"));
     if (cb) cb.setAttribute("aria-label", t("curLabel"));
     if ($("currency-menu")) $("currency-menu").setAttribute("aria-label", t("curLabel"));
-    if (tb) { tb.setAttribute("aria-label", t("themeLabel")); tb.setAttribute("title", t("themeLabel")); }
     if (db) { db.setAttribute("aria-label", t("sortDirLabel")); db.setAttribute("title", t("sortDirLabel")); }
     applyCurrencyChrome();
   }
@@ -265,99 +278,118 @@
     return parts.join(" ");
   }
 
-  function detailHtml(s, open) {
-    var d = DERIVED[s.id];
-    var rows = "";
-    for (var i = 0; i < s.chaseCards.length; i++) {
-      var c = s.chaseCards[i];
-      rows +=
-        '<div class="chase-row" role="row">' +
-          '<span class="cc" role="cell"><span class="cc-no">#' + esc(c.no) + '</span>' +
-            '<span class="cc-name">' + esc(c.name) + '</span>' +
-            '<span class="rarity r-' + esc(c.rarity) + '">' + esc(c.rarity) + '</span>' +
-            '<span class="cc-var">' + esc(c.variant) + '</span></span>' +
-          '<span class="chase-cell raw" role="cell" data-label="' + esc(t("colRaw")) + '">' + money(c.raw) + '</span>' +
-          '<span class="chase-cell psa9" role="cell" data-label="' + esc(t("colPsa9")) + '">' + money(c.psa9) + '</span>' +
-          '<span class="chase-cell psa10" role="cell" data-label="' + esc(t("colPsa10")) + '">' + money(c.psa10) + '</span>' +
-          '<span class="chase-cell mult" role="cell" data-label="' + esc(t("colMult")) + '"><span class="mult-badge' + (c.mult >= 5 ? " hot" : "") + '">' + xMult(c.mult) + '</span></span>' +
+  // Full Top-5 chase panel content (used in the desktop sticky panel and the mobile inline drawer)
+  function detailHtml(s) {
+    var cards = rankedChase(s);
+    var top = cards[0];
+    var list = "";
+    for (var i = 1; i < cards.length; i++) {
+      var c = cards[i];
+      list +=
+        '<div class="trow">' +
+          '<img src="' + cardSrc(s, c) + '" alt="' + esc(c.name + " " + c.no) + '" width="30" height="41" loading="lazy" decoding="async">' +
+          '<div class="tinfo">' +
+            '<div class="tnameline"><span class="trank">' + (i + 1) + '</span><b>' + esc(c.name) + '</b></div>' +
+            '<div class="tsub">#' + esc(c.no) + ' · ' + esc(c.rarity) + ' · ' + esc(c.variant) + '</div>' +
+          '</div>' +
+          '<div class="tvals">' +
+            '<div class="tpsa">' + money(c.psa10) + '</div>' +
+            '<div class="traw">' + esc(t("rawLabel")) + ' ' + money(c.raw) + multBadge(c.mult) + '</div>' +
+          '</div>' +
         '</div>';
     }
-    var sealedLine = t("detailBox") + ' <b>' + money(s.sealed.box) + '</b> <span>' + esc(s.sealed.boxLabel) + '</span> · ' +
-      t("detailPack") + ' <b>' + money(s.sealed.pack) + '</b>' +
-      (s.sealed.packDerived ? ' <span>(' + esc(tf("detailPackDerived", { n: s.sealed.boxPacks })) + ')</span>' : '');
+    var sealedLine =
+      '<div class="psealed">' + esc(t("detailBox")) + ' <b>' + money(s.sealed.box) + '</b> <span>' + esc(s.sealed.boxLabel) + '</span> · ' +
+      esc(t("detailPack")) + ' <b>' + money(s.sealed.pack) + '</b>' +
+      (s.sealed.packDerived ? ' <span>(' + esc(tf("detailPackDerived", { n: s.sealed.boxPacks })) + ')</span>' : '') +
+      '</div>';
 
-    return '<div class="set-detail" id="detail-' + s.id + '"' + (open ? "" : " hidden") + '>' +
-      '<div class="detail-head">' +
-        '<h4 class="detail-title">' + esc(t("detailTitle")) + '</h4>' +
-        '<span class="detail-sealed">' + sealedLine + '</span>' +
-      '</div>' +
-      '<div class="chase-table" role="table" aria-label="' + esc(s.name + " — " + t("detailTitle")) + '">' +
-        '<div class="chase-row chase-header" role="row">' +
-          '<span role="columnheader">' + esc(t("colCard")) + '</span>' +
-          '<span class="chase-cell" role="columnheader">' + esc(t("colRaw")) + '</span>' +
-          '<span class="chase-cell" role="columnheader">' + esc(t("colPsa9")) + '</span>' +
-          '<span class="chase-cell" role="columnheader">' + esc(t("colPsa10")) + '</span>' +
-          '<span class="chase-cell" role="columnheader">' + esc(t("colMult")) + '</span>' +
+    return '<div class="pover">' + esc(t("detailTitle")) + ' · ' + esc(s.code) + '</div>' +
+      '<div class="ptitle"><h3>' + esc(s.name) + '</h3><span class="pcode">' + esc(s.code) + '</span><span class="pcode">' + esc(s.lang) + '</span></div>' +
+      sealedLine +
+      '<div class="phero">' +
+        '<div class="big"><img src="' + cardSrc(s, top) + '" alt="' + esc(top.name + " " + top.no) + '" width="118" height="160" loading="lazy" decoding="async"></div>' +
+        '<div class="hinfo">' +
+          '<div>' +
+            '<span class="rkpill">' + esc(tf("rankPill", { n: 1 })) + '</span>' +
+            '<div class="hname">' + esc(top.name) + '</div>' +
+            '<div class="hsub">#' + esc(top.no) + ' · ' + esc(top.rarity) + ' · ' + esc(top.variant) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="hpsalab">' + esc(t("psa10Label")) + '</div>' +
+            '<div class="hpsa">' + money(top.psa10) + '</div>' +
+            '<div class="hrow">' + esc(t("rawLabel")) + ' <b>' + money(top.raw) + '</b><span class="sep">·</span>' + multBadge(top.mult) + '</div>' +
+            '<div class="hrow">' + esc(t("psa9Label")) + ' <b>' + money(top.psa9) + '</b></div>' +
+          '</div>' +
         '</div>' +
-        rows +
       '</div>' +
-      '<div class="detail-actions">' +
-        '<a class="btn-primary" href="' + esc(DATA.meta.calcUrl) + '" target="_blank" rel="noopener">' + esc(t("calcBtn")) + '</a>' +
-        '<a class="btn-ghost" href="' + esc(DATA.meta.gumroad.checklist) + '" target="_blank" rel="noopener">' + esc(t("gumChecklistBtn")) + '</a>' +
-        '<a class="btn-ghost" href="' + esc(DATA.meta.gumroad.tracker) + '" target="_blank" rel="noopener">' + esc(t("gumTrackerBtn")) + '</a>' +
+      '<div class="tlist">' + list + '</div>' +
+      '<div class="pacts">' +
+        '<a class="btn dark" href="' + esc(DATA.meta.calcUrl) + '" target="_blank" rel="noopener">' + esc(t("calcBtn")) + '</a>' +
+        '<a class="btn ghost" href="' + esc(DATA.meta.gumroad.checklist) + '" target="_blank" rel="noopener">' + esc(t("gumChecklistBtn")) + '</a>' +
+        '<a class="btn ghost" href="' + esc(DATA.meta.gumroad.tracker) + '" target="_blank" rel="noopener">' + esc(t("gumTrackerBtn")) + '</a>' +
       '</div>' +
-      '<p class="detail-src">' + esc(srcLine(s)) + '</p>' +
+      '<p class="psrc">' + esc(srcLine(s)) + '</p>';
+  }
+
+  function rowHtml(s, rank, open, eager) {
+    var d = DERIVED[s.id], top = d.top;
+    var gameLabel = t(s.game === "pokemon" ? "filterPokemon" : "filterOnePiece");
+    var alt = top.name + " " + top.no;
+    return '<div class="row-wrap' + (open ? " open" : "") + '" data-id="' + esc(s.id) + '" data-game="' + esc(s.game) + '">' +
+      '<div class="row" data-id="' + esc(s.id) + '">' +
+        '<span class="rk">' + (rank < 10 ? "0" + rank : String(rank)) + '</span>' +
+        '<span class="thumb"><img src="' + cardSrc(s, top) + '" alt="' + esc(alt) + '" width="34" height="46" loading="' + (eager ? "eager" : "lazy") + '" decoding="async"></span>' +
+        '<span class="setblk">' +
+          '<span class="setline"><b class="setname">' + esc(s.name) + '</b><span class="codepill">' + esc(s.code) + '</span><span class="yr">' + esc(releaseYear(s)) + '</span></span>' +
+          '<span class="topline"><span class="gtag"><i class="gd ' + (s.game === "pokemon" ? "pk" : "op") + '"></i>' + esc(gameLabel) + '</span><span class="tdot">·</span><span class="tname">' + esc(top.name) + '</span><span class="tno">#' + esc(top.no) + '</span><span class="rar">' + esc(top.rarity) + '</span></span>' +
+          '<span class="mrow">' +
+            '<span class="m"><i>' + esc(t("psa10Label")) + '</i><b class="psa10v">' + money(d.topPsa10) + '</b></span>' +
+            '<span class="m"><i>' + esc(t("colRawMult")) + '</i><span class="rawv">' + money(d.topRaw) + '<span class="arr">→</span>' + multBadge(d.mult) + '</span></span>' +
+            '<span class="m"><i>' + esc(t("colPack")) + '</i><b>' + money(d.pack) + '</b></span>' +
+            '<span class="m"><i>' + esc(t("colChaseBox")) + '</i><b>' + xRatio(d.chaseBox) + '</b></span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="num psa10">' + money(d.topPsa10) + '</span>' +
+        '<span class="num rawcell">' + money(d.topRaw) + '<span class="arr">→</span>' + multBadge(d.mult) + '</span>' +
+        '<span class="num pack">' + money(d.pack) + '</span>' +
+        '<span class="num cbox">' + xRatio(d.chaseBox) + '</span>' +
+        '<button type="button" class="tgl" data-toggle="' + esc(s.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="panel drawer-' + esc(s.id) + '" aria-label="' + esc(t(open ? "hideTop5" : "showTop5")) + '" title="' + esc(t(open ? "hideTop5" : "showTop5")) + '">' +
+          '<svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="drawer" id="drawer-' + esc(s.id) + '"' + (open ? "" : " hidden") + '>' + (open && !isDesktop() ? detailHtml(s) : "") + '</div>' +
     '</div>';
   }
 
   function renderList() {
     var list = visibleSets();
+    if (state.open && !list.some(function (s) { return s.id === state.open; })) {
+      // the open set was filtered out: on desktop fall back to the new top set, on mobile collapse
+      state.open = isDesktop() && list.length ? list[0].id : null;
+    }
     var html = "";
     for (var i = 0; i < list.length; i++) {
-      var s = list[i], d = DERIVED[s.id], top = d.top;
-      var rank = i + 1;
-      var open = state.open === s.id;
-      var gameLabel = t(s.game === "pokemon" ? "filterPokemon" : "filterOnePiece");
-      html +=
-        '<article class="set-card' + (open ? " open" : "") + '" data-id="' + esc(s.id) + '" data-game="' + esc(s.game) + '">' +
-          '<div class="set-head">' +
-            '<span class="rank-badge' + (rank <= 3 ? " rank-" + rank : "") + '" aria-label="' + rank + '">' + rank + '</span>' +
-            '<div class="set-body">' +
-              '<div class="set-title-line">' +
-                '<h3 class="set-name">' + esc(s.name) + '</h3>' +
-                '<span class="tag tag-' + esc(s.game) + '">' + esc(gameLabel) + '</span>' +
-                '<span class="tag">' + esc(s.code) + '</span>' +
-                '<span class="tag">' + esc(s.lang) + '</span>' +
-                '<span class="tag">' + esc(releaseYear(s)) + '</span>' +
-              '</div>' +
-              '<div class="chase-line">' +
-                '<span class="chase-label">' + esc(t("topChaseLabel")) + '</span>' +
-                '<strong class="chase-card">' + esc(top.name) + '</strong>' +
-                '<span class="chase-no">#' + esc(top.no) + '</span>' +
-                '<span class="rarity r-' + esc(top.rarity) + '">' + esc(top.rarity) + '</span>' +
-              '</div>' +
-              '<div class="metrics">' +
-                '<div class="metric"><span class="m-label">' + esc(t("topChaseLabel")) + ' · PSA 10</span>' +
-                  '<span class="m-value gold">' + money(d.topPsa10) + '</span></div>' +
-                '<div class="metric"><span class="m-label">' + esc(t("rawLabel")) + ' → PSA 10</span>' +
-                  '<span class="m-value">' + money(d.topRaw) + ' <span class="arrow">→</span> <b class="mult">' + xMult(d.mult) + '</b></span></div>' +
-                '<div class="metric"><span class="m-label">' + esc(t("packLabel")) + '</span>' +
-                  '<span class="m-value">' + money(d.pack) + '</span></div>' +
-                '<div class="metric"><span class="m-label">' + esc(t("chaseBox")) + '</span>' +
-                  '<span class="m-value">' + xRatio(d.chaseBox) + '</span></div>' +
-              '</div>' +
-            '</div>' +
-            '<button type="button" class="toggle-btn" data-toggle="' + esc(s.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="detail-' + esc(s.id) + '">' +
-              '<span>' + esc(t(open ? "hideTop5" : "showTop5")) + '</span>' +
-              '<svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '</button>' +
-          '</div>' +
-          detailHtml(s, open) +
-        '</article>';
+      html += rowHtml(list[i], i + 1, state.open === list[i].id, i === 0);
     }
-    var board = $("leaderboard");
-    board.innerHTML = html || ('<div class="empty-state">' + esc(t("emptyState")) + '</div>');
+    $("leaderboard").innerHTML = html || ('<div class="empty-state">' + esc(t("emptyState")) + '</div>');
     $("result-count").textContent = tf("countSets", { n: list.length });
+    renderPanel();
+  }
+
+  function renderPanel() {
+    var panel = $("panel");
+    var layout = $("layout");
+    var openSet = state.open ? SET_BY_ID[state.open] : null;
+    if (openSet && isDesktop()) {
+      panel.innerHTML = detailHtml(openSet);
+      panel.hidden = false;
+      panel.setAttribute("aria-label", openSet.name + " — " + t("detailTitle"));
+    } else {
+      panel.innerHTML = "";
+      panel.hidden = true;
+    }
+    layout.classList.toggle("no-panel", !openSet);
   }
 
   function renderData() {
@@ -411,13 +443,15 @@
     $("sort-dir").setAttribute("data-dir", state.dir);
   }
   function toggleOpen(id) {
-    state.open = state.open === id ? null : id;
+    if (state.open === id) {
+      state.open = null;
+    } else {
+      state.open = id;
+    }
     renderList();
-  }
-  function applyTheme() {
-    document.documentElement.setAttribute("data-theme", state.theme);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", state.theme === "light" ? "#f6f2e9" : "#0b0912");
+    // keep the selected row in view when its panel changes on desktop
+    var openWrap = document.querySelector('.row-wrap.open');
+    if (openWrap && !isDesktop()) openWrap.scrollIntoView({ block: "nearest", behavior: "auto" });
   }
 
   // ---------------- wiring ----------------
@@ -456,12 +490,6 @@
       }
     });
 
-    $("theme-toggle").addEventListener("click", function () {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      applyTheme();
-      save();
-    });
-
     $("fx-rate").addEventListener("input", function () {
       var cur = state.currency;
       if (cur === "USD") return;
@@ -469,8 +497,7 @@
       if (isFinite(v) && v > 0) {
         state.fx[cur] = v;
         save();
-        renderKpis();
-        renderList();
+        renderData();
       }
     });
 
@@ -500,20 +527,33 @@
 
     $("leaderboard").addEventListener("click", function (e) {
       if (e.target.closest("a")) return;
-      var btn = e.target.closest("[data-toggle]");
-      if (btn) { toggleOpen(btn.getAttribute("data-toggle")); return; }
-      var head = e.target.closest(".set-head");
-      if (head) {
-        var card = head.closest(".set-card");
-        if (card) toggleOpen(card.getAttribute("data-id"));
-      }
+      var row = e.target.closest(".row");
+      if (!row) return;
+      var id = row.getAttribute("data-id");
+      if (id) toggleOpen(id);
+    });
+
+    var lastDesktop = isDesktop();
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var d = isDesktop();
+        if (d !== lastDesktop) {
+          lastDesktop = d;
+          if (d && !state.open) {
+            var list = visibleSets();
+            if (list.length) state.open = list[0].id;
+          }
+          renderList();
+        }
+      }, 120);
     });
   }
 
   // ---------------- boot ----------------
   function init() {
     load();
-    applyTheme();
     applyStatic();
     wire();
     syncSortChrome();
@@ -522,6 +562,12 @@
       var on = chips[i].getAttribute("data-game") === state.game;
       chips[i].classList.toggle("active", on);
       chips[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    // Desktop opens the top-ranked set in the side panel; mobile starts collapsed (accordion).
+    state.open = null;
+    if (isDesktop()) {
+      var list = visibleSets();
+      if (list.length) state.open = list[0].id;
     }
     renderData();
   }
