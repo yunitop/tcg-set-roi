@@ -443,10 +443,10 @@ window.TCG_ROI_DATA = {
       "datasetNote": "JP 메가심포니아 · EN Mega Evolution(me01) 수록 카드",
       "datasetSource": "TCGdex M1S",
       "sealed": {
-        "box": 42.92,
+        "box": 42.72,
         "boxLabel": "Booster Box (JP, 30 packs)",
         "boxPacks": 30,
-        "pack": 1.43,
+        "pack": 1.42,
         "packDerived": true,
         "sealedSrc": "jpy",
         "boxJpy": 6950
